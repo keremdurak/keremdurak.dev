@@ -1,0 +1,124 @@
+---
+import { render } from 'astro:content';
+import PostMeta from '../../../components/PostMeta.astro';
+import TagList from '../../../components/TagList.astro';
+import { languages, otherLang, ui } from '../../../i18n/ui';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPosts, getTranslation, postSlug, postUrl, type Post } from '../../../lib/posts';
+import '../../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const posts = (await Promise.all(languages.map(getPosts))).flat();
+  return posts.map((post) => ({
+    params: { lang: post.data.lang, slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+// A table of contents only helps once there is enough to navigate.
+const MIN_TOC_HEADINGS = 4;
+
+const { post } = Astro.props;
+const { title, description, lang, tags } = post.data;
+const t = ui[lang];
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const translation = await getTranslation(post);
+const alternateUrl = translation && postUrl(translation);
+---
+
+<BaseLayout
+  title={`${title} | Kerem Durak`}
+  description={description}
+  lang={lang}
+  alternateUrl={alternateUrl}
+>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <PostMeta post={post} />
+      {tags.length > 0 && <TagList tags={tags} lang={lang} label={t.tags} />}
+      {
+        alternateUrl && (
+          <a href={alternateUrl} lang={otherLang(lang)} hreflang={otherLang(lang)}>
+            {t.readInOtherLanguage}
+          </a>
+        )
+      }
+    </header>
+
+    {
+      tocHeadings.length >= MIN_TOC_HEADINGS && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">{t.contents}</h2>
+          <ul>
+            {tocHeadings.map(({ depth, slug, text }) => (
+              <li class:list={{ nested: depth === 3 }}>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div
+      class="prose"
+      data-copy={t.copy}
+      data-copied={t.copied}
+      data-copy-failed={t.copyFailed}
+    >
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/copy-code';
+</script>
+
+<style>
+  article {
+    display: grid;
+    /* minmax(0, …) lets wide code blocks scroll instead of stretching the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    max-width: 44rem;
+    padding-top: var(--space-xl);
+  }
+
+  header {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  h1 {
+    font-size: var(--text-title);
+    letter-spacing: -0.02em;
+  }
+
+  .toc {
+    padding-block: var(--space-md);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .toc h2 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-lg);
+  }
+
+  .toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc .nested {
+    padding-left: var(--space-md);
+  }
+</style>

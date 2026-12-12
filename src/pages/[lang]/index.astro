@@ -1,0 +1,149 @@
+---
+import PostList from '../../components/PostList.astro';
+import { languagePaths, otherLang, ui, type Lang } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+export const getStaticPaths = languagePaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const LATEST_COUNT = 5;
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await getPosts(lang);
+
+const content = {
+  tr: {
+    description:
+      "Kerem Durak'ın AI-native yazılım geliştirme, AI güvenliği ve kritik altyapıda yazılım mühendisliği üzerine teknik blogu.",
+    intro:
+      'Ben Kerem Durak; yazılımı talepten canlıya AI ile üretmek üzerine yazıyorum. Bunu güvenli yapmanın yollarını ve kritik altyapıda neyin değiştiğini de burada anlatıyorum.',
+    focusAreas: [
+      {
+        title: 'AI-native yazılım geliştirme',
+        description: 'Bir talebin AI ile koda, teste ve canlı sisteme dönüşmesi.',
+      },
+      {
+        title: 'AI güvenliği',
+        description: "Agent'ların yetkileri, sınırları ve ürettikleri kodun denetimi.",
+      },
+      {
+        title: 'Kritik altyapıda yazılım mühendisliği',
+        description: 'Hatanın bedelinin yüksek olduğu sistemlerde yazılım geliştirmek.',
+      },
+    ],
+  },
+  en: {
+    description:
+      "Kerem Durak's technical blog on AI-native software development, AI security, and software engineering for critical infrastructure.",
+    intro:
+      "I'm Kerem Durak, and I write about using AI to take software from request to production. I also cover how to do that safely, and what changes when the system is critical infrastructure.",
+    focusAreas: [
+      {
+        title: 'AI-native software development',
+        description: 'Turning a request into code, tests, and a live system with AI.',
+      },
+      {
+        title: 'AI security',
+        description: 'What agents are allowed to do, where they stop, and how their code is checked.',
+      },
+      {
+        title: 'Software engineering for critical infrastructure',
+        description: 'Building software for systems where mistakes are expensive.',
+      },
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout
+  title="Kerem Durak | Building AI-native software, safely."
+  description={content.description}
+  lang={lang}
+  alternateUrl={`/${otherLang(lang)}/`}
+>
+  <section class="intro">
+    <h1 lang="en">Building AI-native software, safely.</h1>
+    <p>{content.intro}</p>
+  </section>
+
+  <section class="block" aria-labelledby="latest-posts">
+    <h2 id="latest-posts">{t.latestPosts}</h2>
+    <div>
+      <PostList posts={posts.slice(0, LATEST_COUNT)} lang={lang} headingLevel="h3" />
+      {posts.length > LATEST_COUNT && <a class="all" href={`/${lang}/blog/`}>{t.allPosts}</a>}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="focus-areas">
+    <h2 id="focus-areas">{t.focusAreas}</h2>
+    <ul>
+      {
+        content.focusAreas.map(({ title, description }) => (
+          <li>
+            <h3>{title}</h3>
+            <p class="muted">{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: var(--space-xl);
+  }
+
+  h1 {
+    max-width: 13ch;
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-display);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .intro p {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .all {
+    display: inline-block;
+    margin-top: var(--space-lg);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-lg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .block {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+</style>

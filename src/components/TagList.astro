@@ -1,0 +1,67 @@
+---
+import type { Lang } from '../i18n/ui';
+import { tagUrl } from '../lib/posts';
+
+interface Props {
+  tags: string[];
+  lang: Lang;
+  label: string;
+  /** When set, an "all posts" entry is shown first and the active tag is marked. */
+  filter?: { allLabel: string; active?: string };
+}
+
+const { tags, lang, label, filter } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul>
+    {
+      filter && (
+        <li>
+          <a href={`/${lang}/blog/`} aria-current={filter.active ? undefined : 'page'}>
+            {filter.allLabel}
+          </a>
+        </li>
+      )
+    }
+    {
+      tags.map((tag) => (
+        <li>
+          <a href={tagUrl(lang, tag)} aria-current={tag === filter?.active ? 'page' : undefined}>
+            {tag}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-text);
+  }
+
+  a[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

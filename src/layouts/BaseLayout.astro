@@ -5,14 +5,17 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
   description: string;
-  lang?: 'tr' | 'en';
+  lang: Lang;
+  /** URL of this page in the other language; omit when there is no counterpart. */
+  alternateUrl?: string;
 }
 
-const { title, description, lang = 'tr' } = Astro.props;
+const { title, description, lang, alternateUrl } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,9 +29,9 @@ const { title, description, lang = 'tr' } = Astro.props;
     <meta name="description" content={description} />
   </head>
   <body>
-    <a class="skip-link" href="#icerik">İçeriğe geç</a>
-    <Header />
-    <main id="icerik" class="container" tabindex="-1">
+    <a class="skip-link" href="#content">{ui[lang].skipToContent}</a>
+    <Header lang={lang} alternateUrl={alternateUrl} />
+    <main id="content" class="container" tabindex="-1">
       <slot />
     </main>
     <Footer />

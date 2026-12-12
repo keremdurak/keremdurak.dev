@@ -1,0 +1,15 @@
+---
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { languagePaths, otherLang, type Lang } from '../../../i18n/ui';
+import { getPosts } from '../../../lib/posts';
+
+export const getStaticPaths = languagePaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BlogIndex lang={lang} posts={await getPosts(lang)} alternateUrl={`/${otherLang(lang)}/blog/`} />

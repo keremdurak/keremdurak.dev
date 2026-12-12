@@ -1,0 +1,56 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTags, type Post } from '../lib/posts';
+import PostList from './PostList.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  lang: Lang;
+  /** Every post in this language; filtered here when `tag` is set. */
+  posts: Post[];
+  tag?: string;
+  alternateUrl?: string;
+}
+
+const { lang, posts, tag, alternateUrl } = Astro.props;
+const t = ui[lang];
+const tags = getTags(posts);
+const visiblePosts = tag ? posts.filter((post) => post.data.tags.includes(tag)) : posts;
+const heading = tag ? t.taggedPosts(tag) : t.blog;
+---
+
+<BaseLayout
+  title={`${heading} | Kerem Durak`}
+  description={t.blogDescription}
+  lang={lang}
+  alternateUrl={alternateUrl}
+>
+  <div class="page">
+    <h1>{heading}</h1>
+    {
+      tags.length > 0 && (
+        <TagList
+          tags={tags}
+          lang={lang}
+          label={t.filterByTag}
+          filter={{ allLabel: t.allPosts, active: tag }}
+        />
+      )
+    }
+    <PostList posts={visiblePosts} lang={lang} headingLevel="h2" />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-lg);
+    padding-top: var(--space-xl);
+  }
+
+  h1 {
+    font-size: var(--text-title);
+    letter-spacing: -0.02em;
+  }
+</style>

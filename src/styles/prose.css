@@ -1,0 +1,86 @@
+.prose > * {
+  max-width: var(--width-text);
+  margin-block: 0 var(--space-md);
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: var(--space-md);
+}
+
+.prose h2 {
+  margin-top: var(--space-lg);
+  font-size: var(--text-xl);
+}
+
+.prose h3 {
+  margin-top: var(--space-md);
+  font-size: var(--text-lg);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose li + li {
+  margin-top: var(--space-xs);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  font-size: 0.9em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--color-border);
+}
+
+.prose pre {
+  margin: 0;
+  padding: var(--space-sm);
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  line-height: 1.6;
+}
+
+.prose > pre,
+.prose > .code-block {
+  max-width: none;
+  margin-bottom: var(--space-md);
+}
+
+.code-block button {
+  display: block;
+  margin: 0 0 var(--space-xs) auto;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.code-block button:hover {
+  color: var(--color-text);
+}

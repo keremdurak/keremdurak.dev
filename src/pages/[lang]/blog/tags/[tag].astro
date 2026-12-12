@@ -1,0 +1,30 @@
+---
+import BlogIndex from '../../../../components/BlogIndex.astro';
+import { languages, otherLang, type Lang } from '../../../../i18n/ui';
+import { getPosts, getTags, tagUrl, type Post } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    languages.map(async (lang) => {
+      const posts = await getPosts(lang);
+      const other = otherLang(lang);
+      const otherTags = getTags(await getPosts(other));
+
+      return getTags(posts).map((tag) => ({
+        params: { lang, tag },
+        props: { lang, posts, tag, alternateUrl: otherTags.includes(tag) ? tagUrl(other, tag) : undefined },
+      }));
+    }),
+  );
+  return paths.flat();
+}
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  tag: string;
+  alternateUrl?: string;
+}
+---
+
+<BlogIndex {...Astro.props} />

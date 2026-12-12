@@ -1,0 +1,59 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { postUrl, type Post } from '../lib/posts';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  posts: Post[];
+  lang: Lang;
+  headingLevel: 'h2' | 'h3';
+}
+
+const { posts, lang, headingLevel: Heading } = Astro.props;
+---
+
+{posts.length === 0 && <p class="muted">{ui[lang].noPosts}</p>}
+{
+  posts.length > 0 && (
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <Heading class="title">
+            <a href={postUrl(post)}>{post.data.title}</a>
+          </Heading>
+          <PostMeta post={post} />
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .title {
+    font-size: var(--text-lg);
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+</style>

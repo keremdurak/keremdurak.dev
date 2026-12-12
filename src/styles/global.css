@@ -58,3 +58,7 @@ a {
 .skip-link:focus {
   transform: none;
 }
+
+.muted {
+  color: var(--color-text-muted);
+}
