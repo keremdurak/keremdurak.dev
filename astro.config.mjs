@@ -2,6 +2,7 @@ import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://keremdurak.dev',
   output: 'static',
   integrations: [mdx()],
   redirects: {

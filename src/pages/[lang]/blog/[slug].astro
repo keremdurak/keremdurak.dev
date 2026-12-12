@@ -23,7 +23,7 @@ interface Props {
 const MIN_TOC_HEADINGS = 4;
 
 const { post } = Astro.props;
-const { title, description, lang, tags } = post.data;
+const { title, description, date, lang, tags } = post.data;
 const t = ui[lang];
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
@@ -36,6 +36,7 @@ const alternateUrl = translation && postUrl(translation);
   description={description}
   lang={lang}
   alternateUrl={alternateUrl}
+  article={{ title, date, tags, ogImage: `/og/${post.id}.png` }}
 >
   <article>
     <header>

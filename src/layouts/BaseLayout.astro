@@ -5,17 +5,14 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { ui, type Lang } from '../i18n/ui';
+import Seo from '../components/Seo.astro';
+import { ui } from '../i18n/ui';
+import type { ComponentProps } from 'astro/types';
 
-interface Props {
-  title: string;
-  description: string;
-  lang: Lang;
-  /** URL of this page in the other language; omit when there is no counterpart. */
-  alternateUrl?: string;
-}
+// `alternateUrl` is this page in the other language; omit it when there is no counterpart.
+type Props = ComponentProps<typeof Seo>;
 
-const { title, description, lang, alternateUrl } = Astro.props;
+const { lang, alternateUrl } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,8 +22,7 @@ const { title, description, lang, alternateUrl } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0B1220" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <Seo {...Astro.props} />
   </head>
   <body>
     <a class="skip-link" href="#content">{ui[lang].skipToContent}</a>
@@ -34,7 +30,7 @@ const { title, description, lang, alternateUrl } = Astro.props;
     <main id="content" class="container" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keremdurak.dev/sitemap.xml

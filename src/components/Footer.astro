@@ -1,4 +1,11 @@
 ---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -8,6 +15,7 @@ const year = new Date().getFullYear();
     <ul>
       <li><a href="https://www.linkedin.com/in/keremdurak/" rel="me">LinkedIn</a></li>
       <li><a href="https://github.com/keremdurak" rel="me">GitHub</a></li>
+      <li><a href={`/${lang}/rss.xml`}>RSS</a></li>
     </ul>
   </div>
 </footer>
