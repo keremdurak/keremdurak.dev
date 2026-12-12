@@ -16,45 +16,26 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await getPosts(lang);
 
+// TODO: placeholder copy; Kerem will write the intro and focus area texts.
 const content = {
   tr: {
     description:
       "Kerem Durak'ın AI-native yazılım geliştirme, AI güvenliği ve kritik altyapıda yazılım mühendisliği üzerine teknik blogu.",
-    intro:
-      'Ben Kerem Durak; yazılımı talepten canlıya AI ile üretmek üzerine yazıyorum. Bunu güvenli yapmanın yollarını ve kritik altyapıda neyin değiştiğini de burada anlatıyorum.',
+    intro: 'Kısa tanıtım metni buraya gelecek.',
     focusAreas: [
-      {
-        title: 'AI-native yazılım geliştirme',
-        description: 'Bir talebin AI ile koda, teste ve canlı sisteme dönüşmesi.',
-      },
-      {
-        title: 'AI güvenliği',
-        description: "Agent'ların yetkileri, sınırları ve ürettikleri kodun denetimi.",
-      },
-      {
-        title: 'Kritik altyapıda yazılım mühendisliği',
-        description: 'Hatanın bedelinin yüksek olduğu sistemlerde yazılım geliştirmek.',
-      },
+      { title: 'Odak alanı 1', description: 'Açıklama buraya gelecek.' },
+      { title: 'Odak alanı 2', description: 'Açıklama buraya gelecek.' },
+      { title: 'Odak alanı 3', description: 'Açıklama buraya gelecek.' },
     ],
   },
   en: {
     description:
       "Kerem Durak's technical blog on AI-native software development, AI security, and software engineering for critical infrastructure.",
-    intro:
-      "I'm Kerem Durak, and I write about using AI to take software from request to production. I also cover how to do that safely, and what changes when the system is critical infrastructure.",
+    intro: 'Short introduction goes here.',
     focusAreas: [
-      {
-        title: 'AI-native software development',
-        description: 'Turning a request into code, tests, and a live system with AI.',
-      },
-      {
-        title: 'AI security',
-        description: 'What agents are allowed to do, where they stop, and how their code is checked.',
-      },
-      {
-        title: 'Software engineering for critical infrastructure',
-        description: 'Building software for systems where mistakes are expensive.',
-      },
+      { title: 'Focus area 1', description: 'Description goes here.' },
+      { title: 'Focus area 2', description: 'Description goes here.' },
+      { title: 'Focus area 3', description: 'Description goes here.' },
     ],
   },
 }[lang];
