@@ -1,0 +1,60 @@
+---
+// In-page anchors for now; these become real page links as the pages are added.
+const links = [
+  { href: '/#yazilar', label: 'Yazılar' },
+  { href: '/#odak-alanlari', label: 'Odak alanları' },
+];
+---
+
+<header>
+  <div class="container bar">
+    <a class="name" href="/">Kerem Durak</a>
+    <nav aria-label="Ana menü">
+      <ul>
+        {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    padding-block: var(--space-sm);
+  }
+
+  .name {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    color: var(--color-text);
+  }
+</style>

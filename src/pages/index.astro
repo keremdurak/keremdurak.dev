@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const focusAreas = [
+  {
+    title: 'AI-native yazılım geliştirme',
+    description: 'Bir talebin AI ile koda, teste ve canlı sisteme dönüşmesi.',
+  },
+  {
+    title: 'AI güvenliği',
+    description: "Agent'ların yetkileri, sınırları ve ürettikleri kodun denetimi.",
+  },
+  {
+    title: 'Kritik altyapıda yazılım mühendisliği',
+    description: 'Hatanın bedelinin yüksek olduğu sistemlerde yazılım geliştirmek.',
+  },
+];
+---
+
+<BaseLayout
+  title="Kerem Durak | Building AI-native software, safely."
+  description="Kerem Durak'ın AI-native yazılım geliştirme, AI güvenliği ve kritik altyapıda yazılım mühendisliği üzerine teknik blogu."
+>
+  <section class="intro">
+    <h1 lang="en">Building AI-native software, safely.</h1>
+    <p>
+      Ben Kerem Durak; yazılımı talepten canlıya AI ile üretmek üzerine yazıyorum. Bunu güvenli
+      yapmanın yollarını ve kritik altyapıda neyin değiştiğini de burada anlatıyorum.
+    </p>
+  </section>
+
+  <section class="block" id="yazilar" aria-labelledby="yazilar-baslik">
+    <h2 id="yazilar-baslik">Son yazılar</h2>
+    <p class="muted">
+      Henüz yayınlanmış yazı yok. Hazırlanan yazı, bu blogun AI agent'larıyla nasıl kurulduğunu
+      anlatıyor.
+    </p>
+  </section>
+
+  <section class="block" id="odak-alanlari" aria-labelledby="odak-baslik">
+    <h2 id="odak-baslik">Odak alanları</h2>
+    <ul>
+      {
+        focusAreas.map(({ title, description }) => (
+          <li>
+            <h3>{title}</h3>
+            <p class="muted">{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: var(--space-xl);
+  }
+
+  h1 {
+    max-width: 13ch;
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-display);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .intro p {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-lg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .block {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+</style>

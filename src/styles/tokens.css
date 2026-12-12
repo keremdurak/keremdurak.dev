@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0b1220;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-border: #1e293b;
+
+  --font-heading: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-display: clamp(2.5rem, 1.4rem + 5vw, 4.75rem);
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  --width-page: 64rem;
+  /* `ch` is the width of "0", wider than Inter's average letter: 54ch fits about 70 characters. */
+  --width-text: 54ch;
+}
