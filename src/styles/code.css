@@ -1,0 +1,53 @@
+/* Syntax colors for the classes produced by src/lib/shiki-classes.mjs. */
+.astro-code {
+  background: #0a0c10;
+  color: #f0f3f6;
+}
+
+.tok-comment {
+  color: #bdc4cc;
+}
+
+.tok-keyword,
+.tok-deleted {
+  color: #ff9492;
+}
+
+.tok-constant {
+  color: #91cbff;
+}
+
+.tok-string,
+.tok-inserted,
+.tok-string-expression,
+.tok-link {
+  color: #addcff;
+}
+
+.tok-function {
+  color: #dbb7ff;
+}
+
+.tok-parameter {
+  color: #ffb757;
+}
+
+.tok-italic {
+  font-style: italic;
+}
+
+.tok-bold {
+  font-weight: 600;
+}
+
+.tok-underline {
+  text-decoration: underline;
+}
+
+.tok-strikethrough {
+  text-decoration: line-through;
+}
+
+.tok-no-select {
+  user-select: none;
+}

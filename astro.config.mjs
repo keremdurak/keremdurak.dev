@@ -1,5 +1,6 @@
 import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
+import { shikiClasses } from './src/lib/shiki-classes.mjs';
 
 export default defineConfig({
   site: 'https://keremdurak.dev',
@@ -20,7 +21,8 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-high-contrast',
+      theme: 'css-variables',
+      transformers: [shikiClasses],
     },
   },
 });

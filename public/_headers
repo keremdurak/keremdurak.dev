@@ -1,0 +1,21 @@
+# Security headers for Cloudflare Pages. Each line is limited to 2,000 characters.
+#
+# The CSP allows only this site's own files: no inline scripts, no inline styles,
+# no third-party hosts. Analytics and the newsletter form are placeholders, so
+# nothing is allowed for them. When one is configured, add only its own host:
+#   - analytics: script-src and connect-src
+#   - newsletter: form-action
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+
+# File names in /_astro/ contain a content hash, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the *.pages.dev copy of the site out of search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
