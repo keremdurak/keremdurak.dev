@@ -1,5 +1,7 @@
 ---
+import FocusAreas from '../../components/FocusAreas.astro';
 import PostList from '../../components/PostList.astro';
+import { profile } from '../../i18n/profile';
 import { languagePaths, otherLang, ui, type Lang } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPosts } from '../../lib/posts';
@@ -16,40 +18,21 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await getPosts(lang);
 
-// TODO: placeholder copy; Kerem will write the intro and focus area texts.
-const content = {
-  tr: {
-    description:
-      "Kerem Durak'ın AI-native yazılım geliştirme, AI güvenliği ve kritik altyapıda yazılım mühendisliği üzerine teknik blogu.",
-    intro: 'Kısa tanıtım metni buraya gelecek.',
-    focusAreas: [
-      { title: 'Odak alanı 1', description: 'Açıklama buraya gelecek.' },
-      { title: 'Odak alanı 2', description: 'Açıklama buraya gelecek.' },
-      { title: 'Odak alanı 3', description: 'Açıklama buraya gelecek.' },
-    ],
-  },
-  en: {
-    description:
-      "Kerem Durak's technical blog on AI-native software development, AI security, and software engineering for critical infrastructure.",
-    intro: 'Short introduction goes here.',
-    focusAreas: [
-      { title: 'Focus area 1', description: 'Description goes here.' },
-      { title: 'Focus area 2', description: 'Description goes here.' },
-      { title: 'Focus area 3', description: 'Description goes here.' },
-    ],
-  },
+const description = {
+  tr: "Kerem Durak'ın AI-native yazılım geliştirme, AI güvenliği ve kritik altyapıda yazılım mühendisliği üzerine teknik blogu.",
+  en: "Kerem Durak's technical blog on AI-native software development, AI security, and software engineering for critical infrastructure.",
 }[lang];
 ---
 
 <BaseLayout
   title="Kerem Durak | Building AI-native software, safely."
-  description={content.description}
+  description={description}
   lang={lang}
   alternateUrl={`/${otherLang(lang)}/`}
 >
   <section class="intro">
     <h1 lang="en">Building AI-native software, safely.</h1>
-    <p>{content.intro}</p>
+    <p>{profile[lang].intro}</p>
   </section>
 
   <section class="block" aria-labelledby="latest-posts">
@@ -62,16 +45,7 @@ const content = {
 
   <section class="block" aria-labelledby="focus-areas">
     <h2 id="focus-areas">{t.focusAreas}</h2>
-    <ul>
-      {
-        content.focusAreas.map(({ title, description }) => (
-          <li>
-            <h3>{title}</h3>
-            <p class="muted">{description}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <FocusAreas lang={lang} />
   </section>
 </BaseLayout>
 
@@ -107,19 +81,6 @@ const content = {
 
   h2 {
     font-size: var(--text-xl);
-  }
-
-  h3 {
-    margin-bottom: var(--space-xs);
-    font-size: var(--text-lg);
-  }
-
-  ul {
-    display: grid;
-    gap: var(--space-lg);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   @media (min-width: 48rem) {

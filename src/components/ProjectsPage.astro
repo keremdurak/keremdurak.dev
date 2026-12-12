@@ -1,0 +1,22 @@
+---
+import { profile } from '../i18n/profile';
+import { otherLang, pagePaths, ui, type Lang } from '../i18n/ui';
+import PageLayout from '../layouts/PageLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<PageLayout
+  heading={t.projects}
+  description={t.projectsDescription}
+  lang={lang}
+  alternateUrl={pagePaths.projects[otherLang(lang)]}
+>
+  <p>{profile[lang].projectsIntro}</p>
+  <p class="muted">{t.noProjects}</p>
+</PageLayout>

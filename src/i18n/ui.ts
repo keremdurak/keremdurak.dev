@@ -25,6 +25,15 @@ export const ui = {
     copy: 'Kopyala',
     copied: 'Kopyalandı',
     copyFailed: 'Kopyalanamadı',
+    home: 'Ana sayfa',
+    about: 'Hakkımda',
+    aboutDescription: 'Kerem Durak hakkında.',
+    contact: 'İletişim',
+    projects: 'Projeler',
+    projectsDescription: "Kerem Durak'ın projeleri.",
+    noProjects: 'Henüz eklenmiş proje yok.',
+    notFound: 'Sayfa bulunamadı',
+    notFoundText: 'Bu adreste bir sayfa yok. Bağlantı eski olabilir ya da adres yanlış yazılmış olabilir.',
   },
   en: {
     skipToContent: 'Skip to content',
@@ -47,8 +56,23 @@ export const ui = {
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Copy failed',
+    home: 'Home',
+    about: 'About',
+    aboutDescription: 'About Kerem Durak.',
+    contact: 'Contact',
+    projects: 'Projects',
+    projectsDescription: 'Projects by Kerem Durak.',
+    noProjects: 'No projects added yet.',
+    notFound: 'Page not found',
+    notFoundText: 'There is no page at this address. The link may be old, or the address may be mistyped.',
   },
 } satisfies Record<Lang, unknown>;
+
+/** Pages whose URL differs per language; used by the menu, the language link and the sitemap. */
+export const pagePaths = {
+  projects: { tr: '/tr/projeler/', en: '/en/projects/' },
+  about: { tr: '/tr/hakkimda/', en: '/en/about/' },
+} satisfies Record<string, Record<Lang, string>>;
 
 export const otherLang = (lang: Lang): Lang => (lang === 'tr' ? 'en' : 'tr');
 

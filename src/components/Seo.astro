@@ -7,11 +7,13 @@ interface Props {
   description: string;
   lang: Lang;
   alternateUrl?: string;
+  /** For pages without a stable URL of their own, such as 404. */
+  noindex?: boolean;
   /** Set on posts; everything else is a plain page with the default image. */
   article?: { title: string; date: Date; tags: string[]; ogImage: string };
 }
 
-const { title, description, lang, alternateUrl, article } = Astro.props;
+const { title, description, lang, alternateUrl, noindex = false, article } = Astro.props;
 
 const locales: Record<Lang, string> = { tr: 'tr_TR', en: 'en_US' };
 const other = otherLang(lang);
@@ -27,7 +29,7 @@ const imageAlt = article?.title ?? 'Building AI-native software, safely.';
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 {
   alternate && (
     <>
@@ -43,7 +45,7 @@ const imageAlt = article?.title ?? 'Building AI-native software, safely.';
 <meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:title" content={shareTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:locale" content={locales[lang]} />
 {alternate && <meta property="og:locale:alternate" content={locales[other]} />}
 <meta property="og:image" content={image} />

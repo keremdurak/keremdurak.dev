@@ -1,0 +1,55 @@
+---
+import { profile } from '../i18n/profile';
+import { otherLang, pagePaths, ui, type Lang } from '../i18n/ui';
+import PageLayout from '../layouts/PageLayout.astro';
+import FocusAreas from './FocusAreas.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<PageLayout
+  heading={t.about}
+  description={t.aboutDescription}
+  lang={lang}
+  alternateUrl={pagePaths.about[otherLang(lang)]}
+>
+  <div class="bio">{profile[lang].bio.map((paragraph) => <p>{paragraph}</p>)}</div>
+
+  <section aria-labelledby="focus-areas">
+    <h2 id="focus-areas">{t.focusAreas}</h2>
+    <FocusAreas lang={lang} />
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">{t.contact}</h2>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/keremdurak/" rel="me">LinkedIn</a></li>
+      <li><a href="https://github.com/keremdurak" rel="me">GitHub</a></li>
+    </ul>
+  </section>
+</PageLayout>
+
+<style>
+  .bio,
+  section {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

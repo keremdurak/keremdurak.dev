@@ -1,0 +1,29 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+
+// A page with a plain heading; the document title is built from it.
+type Props = Omit<ComponentProps<typeof BaseLayout>, 'title'> & { heading: string };
+
+const { heading, ...rest } = Astro.props;
+---
+
+<BaseLayout {...rest} title={`${heading} | Kerem Durak`}>
+  <div class="page">
+    <h1>{heading}</h1>
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-lg);
+    padding-top: var(--space-xl);
+  }
+
+  h1 {
+    font-size: var(--text-title);
+    letter-spacing: -0.02em;
+  }
+</style>

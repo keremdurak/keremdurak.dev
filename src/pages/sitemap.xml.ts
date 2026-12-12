@@ -1,17 +1,16 @@
 import type { APIRoute } from 'astro';
-import { languages } from '../i18n/ui';
+import { languages, pagePaths } from '../i18n/ui';
 import { getPosts, getTags, postUrl, tagUrl } from '../lib/posts';
 import { escapeXml, xmlResponse } from '../lib/xml';
-
-// New static pages must be added here by hand.
-const STATIC_PATHS = ['', 'blog/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const entries = await Promise.all(
     languages.map(async (lang) => {
       const posts = await getPosts(lang);
       return [
-        ...STATIC_PATHS.map((path) => ({ path: `/${lang}/${path}`, date: undefined })),
+        ...[`/${lang}/`, `/${lang}/blog/`, ...Object.values(pagePaths).map((paths) => paths[lang])].map(
+          (path) => ({ path, date: undefined }),
+        ),
         ...posts.map((post) => ({ path: postUrl(post), date: post.data.date })),
         ...getTags(posts).map((tag) => ({ path: tagUrl(lang, tag), date: undefined })),
       ];

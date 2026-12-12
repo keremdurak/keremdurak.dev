@@ -1,0 +1,36 @@
+---
+import { profile } from '../i18n/profile';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<ul>
+  {
+    profile[lang].focusAreas.map(({ title, description }) => (
+      <li>
+        <h3>{title}</h3>
+        <p class="muted">{description}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-lg);
+  }
+</style>

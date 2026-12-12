@@ -1,0 +1,49 @@
+---
+import { ui } from '../i18n/ui';
+import PageLayout from '../layouts/PageLayout.astro';
+
+// The host serves this one file for every unknown URL, so it covers both languages.
+---
+
+<PageLayout heading={ui.tr.notFound} description={ui.tr.notFoundText} lang="tr" noindex>
+  <div class="message">
+    <p>{ui.tr.notFoundText}</p>
+    <ul>
+      <li><a href="/tr/">{ui.tr.home}</a></li>
+      <li><a href="/tr/blog/">{ui.tr.blog}</a></li>
+    </ul>
+  </div>
+
+  <section class="message" lang="en" aria-labelledby="not-found-en">
+    <h2 id="not-found-en">{ui.en.notFound}</h2>
+    <p>{ui.en.notFoundText}</p>
+    <ul>
+      <li><a href="/en/">{ui.en.home}</a></li>
+      <li><a href="/en/blog/">{ui.en.blog}</a></li>
+    </ul>
+  </section>
+</PageLayout>
+
+<style>
+  .message {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  section {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import { languageNames, otherLang, ui, type Lang } from '../i18n/ui';
+import { languageNames, otherLang, pagePaths, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -11,7 +11,8 @@ const other = otherLang(lang);
 
 const links = [
   { href: `/${lang}/blog/`, label: ui[lang].blog },
-  { href: `/${lang}/#focus-areas`, label: ui[lang].focusAreas },
+  { href: pagePaths.projects[lang], label: ui[lang].projects },
+  { href: pagePaths.about[lang], label: ui[lang].about },
 ];
 ---
 
